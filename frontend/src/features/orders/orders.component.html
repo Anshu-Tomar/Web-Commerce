@@ -1,0 +1,14 @@
+
+<h2>My Orders</h2>
+<div *ngIf="(orders | async) as list; else loading">
+  <div *ngIf="!list.length">No orders yet.</div>
+  <div *ngFor="let o of list" class="order">
+    <div><strong>#{{ o.id }}</strong> — {{ o.createdAt | date:'medium' }}</div>
+    <div>Total: {{ o.total | money }}</div>
+  </div>
+</div>
+<ng-template #loading>Loading …</ng-template>
+
+<style>
+.order{border:1px solid #eee;border-radius:8px;padding:0.75rem;margin-bottom:0.5rem}
+</style>

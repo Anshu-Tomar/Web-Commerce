@@ -1,0 +1,26 @@
+
+<h2>Checkout</h2>
+<div class="grid">
+  <form [formGroup]="form" (ngSubmit)="placeOrder()" class="form">
+    <label>Full Name <input formControlName="fullName"></label>
+    <label>Address <input formControlName="address1"></label>
+    <label>City <input formControlName="city"></label>
+    <label>Country <input formControlName="country"></label>
+    <label>ZIP <input formControlName="zip"></label>
+    <button type="submit" [disabled]="placing || form.invalid || cart.count()===0">Place order</button>
+    <div class="msg" *ngIf="message">{{ message }}</div>
+  </form>
+  <aside>
+    <h3>Order Summary</h3>
+    <div *ngFor="let i of cart.items()">{{ i.qty }} × {{ i.product.title }} — {{ (i.qty*i.product.price) | money }}</div>
+    <hr>
+    <strong>Total: {{ cart.total() | money }}</strong>
+  </aside>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:1fr 320px;gap:2rem}
+.form{display:flex;flex-direction:column;gap:0.5rem}
+input{padding:0.5rem;border:1px solid #ccc;border-radius:6px}
+button{background:#0a7;color:#fff;border:none;padding:0.6rem 0.9rem;border-radius:6px}
+</style>

@@ -1,0 +1,30 @@
+
+<h2>Your Cart</h2>
+<div *ngIf="cart.count() === 0; else list">
+  Cart is empty. <a routerLink="/">Go shopping</a>.
+</div>
+
+<ng-template #list>
+  <table class="cart">
+    <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let i of cart.items()">
+        <td>{{ i.product.title }}</td>
+        <td><input type="number" min="1" [value]="i.qty" (change)="cart.updateQty(i.product.id, $any($event.target).valueAsNumber)"></td>
+        <td>{{ i.product.price | money }}</td>
+        <td>{{ (i.product.price * i.qty) | money }}</td>
+        <td><button (click)="cart.remove(i.product.id)">Remove</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="total">Total: <strong>{{ cart.total() | money }}</strong></div>
+  <a class="checkout" routerLink="/checkout">Proceed to checkout</a>
+</ng-template>
+
+<style>
+.cart{width:100%;border-collapse:collapse}
+.cart th,.cart td{border-bottom:1px solid #eee;padding:0.5rem}
+.total{margin:1rem 0;text-align:right}
+.checkout{background:#0a7; color:#fff; padding:0.6rem 1rem; border-radius:6px; text-decoration:none}
+button{background:transparent;border:1px solid #ccc;border-radius:6px;padding:0.25rem 0.5rem}
+</style>

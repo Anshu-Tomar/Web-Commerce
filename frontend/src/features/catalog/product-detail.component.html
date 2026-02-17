@@ -1,0 +1,20 @@
+
+<ng-container *ngIf="(product$ | async) as p; else loading">
+  <div class="detail">
+    <img [src]="p.image" [alt]="p.title">
+    <div>
+      <h2>{{ p.title }}</h2>
+      <p class="price">{{ p.price | money }}</p>
+      <p>{{ p.description }}</p>
+      <button (click)="cart.add(p)">Add to cart</button>
+    </div>
+  </div>
+</ng-container>
+<ng-template #loading>Loading…</ng-template>
+
+<style>
+.detail{display:grid;grid-template-columns:320px 1fr;gap:2rem}
+.detail img{width:100%;border-radius:8px}
+.price{font-size:1.25rem;font-weight:700}
+button{background:#111;color:#fff;border:none;padding:0.5rem 0.75rem;border-radius:6px;cursor:pointer}
+</style>

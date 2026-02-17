@@ -1,0 +1,15 @@
+
+<h2>Login</h2>
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <label>Email <input type="email" formControlName="email"></label>
+  <label>Password <input type="password" formControlName="password"></label>
+  <button [disabled]="loading || form.invalid" type="submit">{{ loading ? 'Signing in…' : 'Login' }}</button>
+  <div class="error" *ngIf="error">{{ error }}</div>
+</form>
+<p>Don't have an account? <a routerLink="/register">Register</a></p>
+<style>
+.form{display:flex;flex-direction:column;gap:0.5rem;max-width:360px}
+input{padding:0.5rem;border:1px solid #ccc;border-radius:6px}
+button{background:#111;color:#fff;border:none;padding:0.5rem 0.75rem;border-radius:6px;cursor:pointer}
+.error{color:#c00;margin-top:0.5rem}
+</style>

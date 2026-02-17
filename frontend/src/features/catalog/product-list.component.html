@@ -1,0 +1,18 @@
+
+<h2>Products</h2>
+<div class="grid" *ngIf="(products$ | async) as products; else loading">
+  <div class="card" *ngFor="let p of products">
+    <a [routerLink]="['/product', p.id]"><img [src]="p.image" [alt]="p.title"></a>
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.price | money }}</p>
+    <button (click)="cart.add(p)">Add to cart</button>
+  </div>
+</div>
+<ng-template #loading>Loading products…</ng-template>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.card{border:1px solid #eee;border-radius:8px;padding:0.75rem}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:6px}
+button{background:#111;color:#fff;border:none;padding:0.5rem 0.75rem;border-radius:6px;cursor:pointer}
+</style>
